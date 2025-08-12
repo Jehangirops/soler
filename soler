@@ -1,0 +1,262 @@
+import { useEffect, useState } from 'react'
+import Head from 'next/head'
+import type { NextPage } from 'next'
+import { motion } from 'framer-motion'
+
+type Feature = { title: string; desc: string }
+
+const featureData: Feature[] = [
+  { title: 'Quantum-Ready Infrastructure', desc: 'Next-gen computation layers designed for future-proof scalability.' },
+  { title: 'Predictive Intelligence', desc: 'AI-driven forecasts delivering actionable business insights.' },
+  { title: 'Ultra-Secure Architecture', desc: 'Quantum-resistant encryption and zero-trust design at every layer.' },
+]
+
+const Home: NextPage = () => {
+  const [dark, setDark] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true
+    return localStorage.getItem('qe-dark') ? localStorage.getItem('qe-dark') === 'true' : true
+  })
+
+  useEffect(() => {
+    if (dark) document.documentElement.classList.add('dark')
+    else document.documentElement.classList.remove('dark')
+    try { localStorage.setItem('qe-dark', String(dark)) } catch (e) {}
+  }, [dark])
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = new FormData(e.currentTarget)
+    // Replace with integration (Supabase, SendGrid, serverless API)
+    // Example: await fetch('/api/contact', { method: 'POST', body: form })
+    alert('Thanks — your message was received. We will follow up within two business days.')
+    e.currentTarget.reset()
+  }
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'QuantumEdge',
+    url: 'https://quantumedge.example',
+    logo: 'https://quantumedge.example/logo.png',
+    sameAs: ['https://www.linkedin.com/company/quantumedge', 'https://twitter.com/quantumedge'],
+    contactPoint: [{ '@type': 'ContactPoint', telephone: '+1-000-000-0000', contactType: 'sales', areaServed: 'Worldwide' }]
+  }
+
+  return (
+    <>
+      <Head>
+        <title>QuantumEdge — Elite technology solutions for enterprises</title>
+        <meta name="description" content="QuantumEdge builds AI-driven, secure, and high-performance systems for fintech, luxury retail, and enterprise. Bespoke engineering and product teams." />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+        {/* Open Graph */}
+        <meta property="og:title" content="QuantumEdge — Elite technology solutions for enterprises" />
+        <meta property="og:description" content="AI-driven, secure, and high-performance systems for fintech, luxury retail, and enterprise." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://quantumedge.example" />
+        <meta property="og:image" content="https://quantumedge.example/og-image.png" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@quantumedge" />
+
+        <link rel="canonical" href="https://quantumedge.example" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </Head>
+
+      <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-black text-gray-200 antialiased dark:bg-gradient-to-b dark:from-black dark:via-gray-950 dark:to-gray-800">
+        <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center shadow-lg ring-1 ring-white/5"> 
+              <span className="font-semibold">QE</span>
+            </div>
+            <div>
+              <h1 className="text-lg font-semibold tracking-tight">QuantumEdge</h1>
+              <p className="text-xs text-gray-400">Elite technology solutions for the modern enterprise</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <nav className="hidden md:flex gap-6 text-sm text-gray-300" aria-label="Primary">
+              <a className="hover:underline" href="#features">Capabilities</a>
+              <a className="hover:underline" href="#work">Projects</a>
+              <a className="hover:underline" href="#contact">Contact</a>
+            </nav>
+
+            <button
+              onClick={() => setDark(!dark)}
+              aria-pressed={dark}
+              aria-label="Toggle dark mode"
+              className="p-2 rounded-lg bg-white/5 hover:bg-white/8 ring-1 ring-white/3"
+            >
+              {dark ? 'Dark' : 'Light'}
+            </button>
+
+            <a href="#contact" className="ml-2 inline-block px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm shadow-lg">Start a Project</a>
+          </div>
+        </header>
+
+        <main className="max-w-6xl mx-auto px-6 py-12">
+          {/* Hero */}
+          <section className="grid md:grid-cols-2 gap-10 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7 }}
+            >
+              <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">Pioneering tomorrow’s digital experiences today.</h2>
+              <p className="mt-6 text-gray-300 max-w-xl">From AI ecosystems to secure, high-frequency systems, QuantumEdge engineers experiences built for speed, elegance, and resilience.</p>
+
+              <div className="mt-8 flex gap-4">
+                <a href="#contact" className="px-6 py-3 rounded-lg bg-white text-black font-medium shadow hover:scale-[1.02] transition-transform">Work with us</a>
+                <a href="#work" className="px-6 py-3 rounded-lg border border-white/10 text-sm">View our work</a>
+              </div>
+
+              <div className="mt-8 flex gap-4 text-xs text-gray-400">
+                <div className="bg-white/5 px-3 py-2 rounded-md">Avg. project launch <strong className="text-white">48 hours</strong></div>
+                <div className="bg-white/5 px-3 py-2 rounded-md">Global SLA coverage</div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8 }}
+              className="relative"
+            >
+              <div className="rounded-2xl p-6 bg-gradient-to-br from-white/3 to-white/6 backdrop-blur-md border border-white/6 shadow-2xl">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="text-lg font-semibold">Performance Dashboard</h3>
+                    <p className="text-sm text-gray-300">Real-time system health and analytics</p>
+                  </div>
+                  <div className="text-xs text-gray-400">Live</div>
+                </div>
+
+                <div className="mt-6 grid grid-cols-2 gap-3">
+                  <div className="p-3 rounded-lg bg-white/5">
+                    <div className="text-xs text-gray-400">Active Users</div>
+                    <div className="text-xl font-medium">24.8k</div>
+                  </div>
+                  <div className="p-3 rounded-lg bg-white/5">
+                    <div className="text-xs text-gray-400">Latency</div>
+                    <div className="text-xl font-medium">37 ms</div>
+                  </div>
+                  <div className="p-3 rounded-lg bg-white/5">
+                    <div className="text-xs text-gray-400">Error Rate</div>
+                    <div className="text-xl font-medium">0.01%</div>
+                  </div>
+                  <div className="p-3 rounded-lg bg-white/5">
+                    <div className="text-xs text-gray-400">Uptime</div>
+                    <div className="text-xl font-medium">99.999%</div>
+                  </div>
+                </div>
+
+              </div>
+            </motion.div>
+          </section>
+
+          {/* Features */}
+          <section id="features" className="mt-16">
+            <h3 className="text-2xl font-bold">Our Capabilities</h3>
+            <p className="text-gray-400 mt-2">Cutting-edge engineering, design, and data strategies tailored for leaders in tech and finance.</p>
+
+            <div className="mt-6 grid md:grid-cols-3 gap-6">
+              {featureData.map((f, idx) => (
+                <motion.div
+                  key={f.title}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 * idx }}
+                  className="p-6 rounded-xl bg-white/4 border border-white/6 backdrop-blur-sm"
+                >
+                  <h4 className="font-semibold text-lg">{f.title}</h4>
+                  <p className="mt-3 text-gray-300 text-sm">{f.desc}</p>
+                  <div className="mt-4 text-sm text-cyan-300">Learn more →</div>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+
+          {/* Work */}
+          <section id="work" className="mt-16">
+            <h3 className="text-2xl font-bold">Case Studies</h3>
+            <p className="text-gray-400 mt-2">Highlights from fintech disruptors and luxury retail innovators.</p>
+
+            <div className="mt-6 grid md:grid-cols-3 gap-6">
+              {[1,2,3].map(i => (
+                <motion.div key={i} whileHover={{ scale: 1.02 }} className="rounded-xl overflow-hidden bg-gradient-to-br from-white/5 to-white/3 p-6 border border-white/6">
+                  <div className="h-40 rounded-md bg-gradient-to-tr from-cyan-700 to-purple-600 flex items-end p-4">
+                    <div className="text-white font-semibold">Project {i}</div>
+                  </div>
+                  <div className="mt-4 text-gray-300 text-sm">A brief overview of the challenge, the solution, and its measurable impact.</div>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+
+          {/* Contact */}
+          <section id="contact" className="mt-16">
+            <h3 className="text-2xl font-bold">Collaborate with QuantumEdge</h3>
+            <p className="text-gray-400 mt-2 max-w-xl">Share your vision, and we’ll return with a bespoke plan within two business days.</p>
+
+            <div className="mt-6 grid md:grid-cols-2 gap-6">
+              <motion.form
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                className="space-y-4"
+                onSubmit={handleSubmit}
+                aria-label="Contact form"
+              >
+                <label className="sr-only" htmlFor="name">Name</label>
+                <input id="name" name="name" required className="w-full p-3 rounded-lg bg-white/5 border border-white/6" placeholder="Name" />
+
+                <label className="sr-only" htmlFor="email">Email</label>
+                <input id="email" name="email" type="email" required className="w-full p-3 rounded-lg bg-white/5 border border-white/6" placeholder="Email" />
+
+                <label className="sr-only" htmlFor="company">Company</label>
+                <input id="company" name="company" className="w-full p-3 rounded-lg bg-white/5 border border-white/6" placeholder="Company" />
+
+                <label className="sr-only" htmlFor="details">Project details</label>
+                <textarea id="details" name="details" className="w-full p-3 rounded-lg bg-white/5 border border-white/6" placeholder="Project details" rows={5}></textarea>
+
+                <div className="flex items-center gap-4">
+                  <button type="submit" className="px-5 py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 text-white">Send message</button>
+                  <div className="text-sm text-gray-400">Or email us at <a className="underline" href="mailto:hello@quantumedge.io">hello@quantumedge.io</a></div>
+                </div>
+              </motion.form>
+
+              <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="p-6 rounded-xl bg-white/4 border border-white/6">
+                <h4 className="font-semibold">Global Offices</h4>
+                <p className="text-gray-300 mt-2 text-sm">New York · Singapore · London · Remote</p>
+
+                <div className="mt-6">
+                  <h5 className="text-sm font-medium">Specialties</h5>
+                  <ul className="mt-2 text-gray-300 text-sm space-y-1">
+                    <li>Next.js · React · TypeScript</li>
+                    <li>Tailwind CSS · Framer Motion</li>
+                    <li>AI/ML · Data Engineering · Cloud-native Systems</li>
+                  </ul>
+                </div>
+
+              </motion.div>
+            </div>
+          </section>
+
+        </main>
+
+        <footer className="max-w-6xl mx-auto px-6 py-10 text-sm text-gray-500">
+          <div className="flex items-center justify-between">
+            <div>© {new Date().getFullYear()} QuantumEdge. All rights reserved.</div>
+            <div className="flex gap-4">
+              <a className="hover:underline" href="#">Privacy</a>
+              <a className="hover:underline" href="#">Terms</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </>
+  )
+}
+
+export default Home
